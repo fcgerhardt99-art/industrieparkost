@@ -122,7 +122,8 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .date a {
+    .date a,
+    .date .date-row {
       display: grid;
       grid-template-columns: 1.4fr 1.4fr 0.8fr;
       gap: 24px;
@@ -141,11 +142,100 @@
     }
 
     .date:hover { transform: translateX(6px); }
-    .date.past { opacity: 0.28; }
+    .date.past { opacity: 0.4; }
+    .date.past:hover { opacity: 0.85; }
     .date.upcoming { opacity: 1; }
 
     .date-location { color: #cfcfcf; }
     .date-day { text-align: right; }
+
+    /* ---------- Live: Upcoming + Vergangene Konzerte ---------- */
+    .live-subhead {
+      display: inline-block;
+      margin-bottom: 26px;
+      font-size: 14px;
+      font-weight: 300;
+      color: #8a8a8a;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      transform: scaleY(1.45);
+      transform-origin: left center;
+    }
+
+    .no-dates {
+      font-size: 18px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #8a8a8a;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #333;
+    }
+
+    .past-wrap { margin-top: 70px; }
+
+    .past-toggle {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 30px;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #333;
+      font-size: 18px;
+      font-weight: 300;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #f2f2f2;
+      transition: transform 0.25s ease;
+    }
+
+    .past-toggle:hover { transform: translateX(6px); }
+
+    .past-toggle:focus-visible {
+      outline: 1px solid #777;
+      outline-offset: 8px;
+    }
+
+    .past-toggle-label {
+      display: inline-block;
+      transform: scaleY(1.25);
+      transform-origin: left center;
+    }
+
+    .past-count {
+      color: #8a8a8a;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .past-toggle i {
+      justify-self: end;
+      font-size: 18px;
+      opacity: 0.85;
+      transition: transform 0.35s ease;
+    }
+
+    .past-wrap.open .past-toggle i { transform: rotate(180deg); }
+
+    .past-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s ease;
+    }
+
+    .past-wrap.open .past-panel { grid-template-rows: 1fr; }
+
+    .past-inner {
+      overflow: hidden;
+      min-height: 0;
+      padding-right: 8px;
+      margin-right: -8px;
+    }
+
+    .past-inner .dates { padding-top: 26px; }
 
     .video-row {
       display: grid;
@@ -307,11 +397,17 @@
         letter-spacing: 4px;
       }
 
-      .date a {
+      .date a,
+      .date .date-row {
         grid-template-columns: 1fr;
         gap: 10px;
         font-size: 16px;
       }
+
+      .past-toggle,
+      .no-dates { font-size: 16px; }
+
+      .past-wrap { margin-top: 56px; }
 
       .date-day { text-align: left; }
 
@@ -369,7 +465,16 @@
   <section id="live">
     <h2>Live-Konzerte</h2>
 
-    <div class="dates">
+    <!--
+      Neue Konzerte einfach hier in die Liste eintragen (Reihenfolge egal).
+      Das Script sortiert automatisch nach data-date (JJJJ-MM-TT):
+      kommende Termine unter "Upcoming", alte unter "Vergangene Konzerte".
+      Ohne Link: statt <a ...> einfach <div class="date-row"> verwenden.
+    -->
+
+    <span class="live-subhead">Upcoming</span>
+
+    <div class="dates" id="upcomingDates">
       <div class="date" data-date="2026-05-16">
         <a href="https://stein-festival.de/programm/" target="_blank">
           <span>EU Stone Festival</span>
@@ -409,7 +514,7 @@
           <span class="date-day">12.08.2026</span>
         </a>
       </div>
-      
+
       <div class="date" data-date="2026-08-15">
         <a href="https://www.instagram.com/wildwoodfestival/" target="_blank">
           <span>WildWood Festival</span>
@@ -426,7 +531,7 @@
         </a>
       </div>
 
-           <div class="date" data-date="2026-11-06">
+      <div class="date" data-date="2026-11-06">
         <a href="https://www.instagram.com/marttein/" target="_blank">
           <span>Support für Marttein</span>
           <span class="date-location">Areal Lockhalle, Freiburg</span>
@@ -434,23 +539,23 @@
         </a>
       </div>
 
-            <div class="date" data-date="2026-11-13">
+      <div class="date" data-date="2026-11-13">
         <a href="https://www.instagram.com/kunstfachschaftfreiburg/" target="_blank">
           <span>Kunstfachschafts Fest</span>
           <span class="date-location">PH Freiburg</span>
           <span class="date-day">13.11.2026</span>
         </a>
       </div>
-      
-         <div class="date" data-date="2026-12-02">
+
+      <div class="date" data-date="2026-12-02">
         <a href="https://www.instagram.com/lofistore404/?hl=de" target="_blank">
           <span>TOUR 2026</span>
           <span class="date-location">tba, Stuttgart</span>
           <span class="date-day">02.12.2026</span>
         </a>
       </div>
-            
-   <div class="date" data-date="2026-12-03">
+
+      <div class="date" data-date="2026-12-03">
         <a href="https://www.instagram.com/lofistore404/?hl=de" target="_blank">
           <span>TOUR 2026</span>
           <span class="date-location">LoFi Store, Köln</span>
@@ -458,14 +563,14 @@
         </a>
       </div>
 
-         <div class="date" data-date="2026-12-04">
+      <div class="date" data-date="2026-12-04">
         <a href="https://www.instagram.com/lofistore404/?hl=de" target="_blank">
           <span>TOUR 2026</span>
           <span class="date-location">Ziegels, Trier</span>
           <span class="date-day">04.12.2026</span>
         </a>
       </div>
-      
+
       <div class="date" data-date="2026-12-05">
         <a href="https://www.instagram.com/bar_am_funkeneck/?hl=de" target="_blank">
           <span>TOUR 2026</span>
@@ -473,10 +578,32 @@
           <span class="date-day">05.12.2026</span>
         </a>
       </div>
-      
+
+      <div class="date" data-date="2026-12-19">
+        <div class="date-row">
+          <span>Wir Du und Ich Festival</span>
+          <span class="date-location">Atelier C3, Trier</span>
+          <span class="date-day">19.12.2026</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="no-dates" id="noUpcoming" hidden>Neue Termine folgen bald.</p>
+
+    <div class="past-wrap" id="pastWrap">
+      <button class="past-toggle" id="pastToggle" type="button" aria-expanded="false" aria-controls="pastPanel">
+        <span class="past-toggle-label">Vergangene Konzerte</span>
+        <span class="past-count" id="pastCount"></span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
+
+      <div class="past-panel" id="pastPanel" inert>
+        <div class="past-inner">
+          <div class="dates" id="pastDates"></div>
+        </div>
+      </div>
     </div>
   </section>
-
   <section id="musik">
     <h2>Musik & Videos</h2>
 
@@ -533,8 +660,7 @@
   <section id="presse" class="about">
     <h2>IndustrieparkOST macht Supermarktrock.</h2>
     <p>
-    Inspiriert von Bands wie Title Fight und Bilderbuch bietet das Trio melancholisch bis aggresive Gitarrensounds, treibende Basslines und den groovigsten Drummer Südbadens.
-     Dazu erzählen Ihre Texte von Booty Calls über Hosen-Shopping und ermordete Priester bis hin zu Supermarkt-Ikonen. Scheiss mal auf Post-Psychedelic-New-Wave-Indie-Punk oder so. IndustrieparkOST macht einfach ehrlichen Rock’n’Roll. 
+    Drei Jungs aus Freiburg machen das, worauf sie Bock haben. Viele ihrer Songs entstehen aus spontanen Jams. Mal melancholisch und shoegazig, mal laut, dreckig und nach vorne. Treibende Basslines, scheppernde Gitarren und ordentlich Groove. Live wird geschwitzt, geschrien und alles rausgelassen. Der gute alte Rock’n’Roll.
     </p>
 
     <div class="downloads">
@@ -567,18 +693,59 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      /* ---------- Live: automatisch in Upcoming / Vergangene sortieren ---------- */
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
-      document.querySelectorAll(".date").forEach(item => {
-        const eventDate = new Date(item.dataset.date);
-        eventDate.setHours(0, 0, 0, 0);
+      const upcomingList = document.getElementById("upcomingDates");
+      const pastList = document.getElementById("pastDates");
+      const pastWrap = document.getElementById("pastWrap");
+      const pastToggle = document.getElementById("pastToggle");
+      const pastPanel = document.getElementById("pastPanel");
+      const pastCount = document.getElementById("pastCount");
+      const noUpcoming = document.getElementById("noUpcoming");
 
-        if (eventDate < today) {
-          item.classList.add("past");
-        } else {
+      // "2026-12-19" -> lokales Datum (ohne Zeitzonen-Verschiebung)
+      const parseDate = str => {
+        const [y, m, d] = str.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      };
+
+      const upcoming = [];
+      const past = [];
+
+      document.querySelectorAll("#live .date").forEach(item => {
+        const eventDate = parseDate(item.dataset.date);
+        item.classList.remove("past", "upcoming");
+        // Konzert bleibt am Tag selbst noch "Upcoming"
+        (eventDate < today ? past : upcoming).push({ item, eventDate });
+      });
+
+      // Upcoming: nächstes Konzert zuerst
+      upcoming
+        .sort((a, b) => a.eventDate - b.eventDate)
+        .forEach(({ item }) => {
           item.classList.add("upcoming");
-        }
+          upcomingList.appendChild(item);
+        });
+
+      // Vergangene: neuestes zuerst
+      past
+        .sort((a, b) => b.eventDate - a.eventDate)
+        .forEach(({ item }) => {
+          item.classList.add("past");
+          pastList.appendChild(item);
+        });
+
+      noUpcoming.hidden = upcoming.length > 0;
+      pastWrap.hidden = past.length === 0;
+      pastCount.textContent = past.length ? `(${past.length})` : "";
+
+      pastToggle.addEventListener("click", () => {
+        const isOpen = pastToggle.getAttribute("aria-expanded") === "true";
+        pastToggle.setAttribute("aria-expanded", String(!isOpen));
+        pastWrap.classList.toggle("open", !isOpen);
+        pastPanel.inert = isOpen;
       });
 
       const video = document.getElementById("heroVideo");
